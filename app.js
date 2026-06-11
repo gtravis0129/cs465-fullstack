@@ -12,6 +12,9 @@ require('./app_api/models/db');
 
 var app = express();
 
+// Disable ETag to prevent 304 responses with empty body during dev
+app.disable('etag');
+
 // view engine setup
 app.set('views', path.join(__dirname, 'appserver', 'views'));
 app.set('view engine', 'hbs');
@@ -23,6 +26,17 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Enable CORS for Angular development server
+app.use('/api', (req, res, next) => {
+  res.header('Access-Control-Allow-Origin', 'http://localhost:4200');
+  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization, Cache-Control, Pragma, Expires');
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(204);
+  }
+  next();
+});
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);

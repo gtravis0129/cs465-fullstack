@@ -1,0 +1,31 @@
+<h3>Edit Trip</h3>
+<p *ngIf="message" class="text-danger">{{ message }}</p>
+
+<form [formGroup]="editForm" (ngSubmit)="onSubmit()">
+  <div class="mb-2"><label>Code</label>
+    <input class="form-control" formControlName="code" readonly>
+  </div>
+  <div class="mb-2"><label>Name</label>
+    <input class="form-control" formControlName="name">
+  </div>
+  <div class="mb-2"><label>Length</label>
+    <input class="form-control" formControlName="length">
+  </div>
+  <div class="mb-2"><label>Start Date</label>
+    <input type="date" class="form-control" formControlName="start">
+  </div>
+  <div class="mb-2"><label>Resort</label>
+    <input class="form-control" formControlName="resort">
+  </div>
+  <div class="mb-2"><label>Per Person Cost</label>
+    <input class="form-control" formControlName="perPerson">
+  </div>
+  <div class="mb-2"><label>Image (filename)</label>
+    <input class="form-control" formControlName="image">
+  </div>
+  <div class="mb-2"><label>Description</label>
+    <textarea class="form-control" formControlName="description"></textarea>
+  </div>
+  <button type="submit" class="btn btn-primary me-2">Update Trip</button>
+  <a routerLink="/" class="btn btn-secondary">Cancel</a>
+</form>

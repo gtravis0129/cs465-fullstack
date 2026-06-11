@@ -1,0 +1,32 @@
+<h3>Add a New Trip</h3>
+<p *ngIf="message" class="text-danger">{{ message }}</p>
+
+<form [formGroup]="addForm" (ngSubmit)="onSubmit()">
+  <div class="mb-2"><label>Code</label>
+    <input class="form-control" formControlName="code">
+    <small *ngIf="submitted && f['code'].errors" class="text-danger">Required</small>
+  </div>
+  <div class="mb-2"><label>Name</label>
+    <input class="form-control" formControlName="name">
+  </div>
+  <div class="mb-2"><label>Length</label>
+    <input class="form-control" formControlName="length" placeholder="4 nights / 5 days">
+  </div>
+  <div class="mb-2"><label>Start Date</label>
+    <input type="date" class="form-control" formControlName="start">
+  </div>
+  <div class="mb-2"><label>Resort</label>
+    <input class="form-control" formControlName="resort">
+  </div>
+  <div class="mb-2"><label>Per Person Cost</label>
+    <input class="form-control" formControlName="perPerson">
+  </div>
+  <div class="mb-2"><label>Image (filename)</label>
+    <input class="form-control" formControlName="image" placeholder="reef1.jpg">
+  </div>
+  <div class="mb-2"><label>Description</label>
+    <textarea class="form-control" formControlName="description"></textarea>
+  </div>
+  <button type="submit" class="btn btn-primary me-2">Add Trip</button>
+  <a routerLink="/" class="btn btn-secondary">Cancel</a>
+</form>

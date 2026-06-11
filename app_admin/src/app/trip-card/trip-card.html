@@ -1,0 +1,20 @@
+<div class="card mb-3" style="max-width: 80%;">
+  <div class="row g-0">
+    <div class="col-md-4">
+      <img src="/images/{{ trip.image }}" class="img-fluid rounded-start" alt="{{ trip.name }}">
+    </div>
+    <div class="col-md-8">
+      <div class="card-body">
+        <h5 class="card-title">{{ trip.name }} <span class="badge bg-secondary">{{ trip.code }}</span></h5>
+        <p class="card-text">{{ trip.description }}</p>
+        <ul class="list-unstyled">
+          <li><strong>Length:</strong> {{ trip.length }}</li>
+          <li><strong>Start:</strong> {{ trip.start | date:'mediumDate' }}</li>
+          <li><strong>Resort:</strong> {{ trip.resort }}</li>
+          <li><strong>Per Person:</strong> {{ trip.perPerson }}</li>
+        </ul>
+        <a [routerLink]="['/edit-trip']" [queryParams]="{ tripCode: trip.code }" class="btn btn-warning btn-sm">Edit</a>
+      </div>
+    </div>
+  </div>
+</div>
