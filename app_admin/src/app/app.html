@@ -2,7 +2,9 @@
   <h1>{{ title() }}</h1>
   <nav class="mb-3">
     <a routerLink="/" class="btn btn-secondary me-2">Trip Listing</a>
-    <a routerLink="/add-trip" class="btn btn-primary">Add Trip</a>
+    <a routerLink="/add-trip" class="btn btn-primary me-2" *ngIf="isLoggedIn()">Add Trip</a>
+    <a routerLink="/login" class="btn btn-success" *ngIf="!isLoggedIn()">Log In</a>
+    <button class="btn btn-warning" (click)="onLogout()" *ngIf="isLoggedIn()">Log Out</button>
   </nav>
   <router-outlet></router-outlet>
 </div>

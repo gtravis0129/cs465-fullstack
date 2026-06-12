@@ -13,7 +13,7 @@
           <li><strong>Resort:</strong> {{ trip.resort }}</li>
           <li><strong>Per Person:</strong> {{ trip.perPerson }}</li>
         </ul>
-        <a [routerLink]="['/edit-trip']" [queryParams]="{ tripCode: trip.code }" class="btn btn-warning btn-sm">Edit</a>
+        <a [routerLink]="['/edit-trip']" [queryParams]="{ tripCode: trip.code }" class="btn btn-warning btn-sm" *ngIf="isLoggedIn()">Edit</a>
       </div>
     </div>
   </div>

@@ -48,5 +48,6 @@ process.on('SIGTERM', () => {
 });
 
 require('./trip');
+require('./user');
 
 module.exports = mongoose;
